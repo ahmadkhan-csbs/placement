@@ -58,16 +58,21 @@ public class Board extends JPanel implements ActionListener {
         initGame();
     }
 
+    private Image loadSprite(String filename) {
+        java.net.URL resource = Board.class.getResource("/resources/" + filename);
+        ImageIcon icon = resource == null
+                ? new ImageIcon("src/resources/" + filename)
+                : new ImageIcon(resource);
+        if (icon.getIconWidth() < 1) {
+            throw new IllegalStateException("Missing sprite resources/" + filename);
+        }
+        return icon.getImage();
+    }
+
     private void loadImages() {
-
-        ImageIcon iid = new ImageIcon("src/resources/dot.png");
-        ball = iid.getImage();
-
-        ImageIcon iia = new ImageIcon("src/resources/apple.png");
-        apple = iia.getImage();
-
-        ImageIcon iih = new ImageIcon("src/resources/head.png");
-        head = iih.getImage();
+        ball = loadSprite("dot.png");
+        apple = loadSprite("apple.png");
+        head = loadSprite("head.png");
     }
 
     private void initGame() {
