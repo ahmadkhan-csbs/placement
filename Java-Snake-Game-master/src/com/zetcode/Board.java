@@ -21,7 +21,6 @@ public class Board extends JPanel implements ActionListener {
     private final int B_HEIGHT = 300;
     private final int DOT_SIZE = 10;
     private final int ALL_DOTS = 900;
-    private final int RAND_POS = 29;
     private final int DELAY = 140;
 
     private final int x[] = new int[ALL_DOTS];
@@ -117,7 +116,7 @@ public class Board extends JPanel implements ActionListener {
 
     private void gameOver(Graphics g) {
         
-        String msg = "Game Over";
+        String msg = dots == ALL_DOTS ? "You Win!" : "Game Over";
         Font small = new Font("Helvetica", Font.BOLD, 14);
         FontMetrics metr = getFontMetrics(small);
 
@@ -130,8 +129,14 @@ public class Board extends JPanel implements ActionListener {
 
         if ((x[0] == apple_x) && (y[0] == apple_y)) {
 
+            // move() saved the previous tail at index dots.
             dots++;
-            locateApple();
+            if (dots == ALL_DOTS) {
+                inGame = false;
+                timer.stop();
+            } else {
+                locateApple();
+            }
         }
     }
 
@@ -162,9 +167,8 @@ public class Board extends JPanel implements ActionListener {
 
     private void checkCollision() {
 
-        for (int z = dots; z > 0; z--) {
-
-            if ((z > 4) && (x[0] == x[z]) && (y[0] == y[z])) {
+        for (int z = dots - 1; z > 0; z--) {
+            if (x[0] == x[z] && y[0] == y[z]) {
                 inGame = false;
             }
         }
@@ -192,11 +196,19 @@ public class Board extends JPanel implements ActionListener {
 
     private void locateApple() {
 
-        int r = (int) (Math.random() * RAND_POS);
-        apple_x = ((r * DOT_SIZE));
-
-        r = (int) (Math.random() * RAND_POS);
-        apple_y = ((r * DOT_SIZE));
+        int columns = B_WIDTH / DOT_SIZE;
+        boolean[] occupied = new boolean[ALL_DOTS];
+        for (int i = 0; i < dots; i++) {
+            occupied[y[i] / DOT_SIZE * columns + x[i] / DOT_SIZE] = true;
+        }
+        int choice = (int) (Math.random() * (ALL_DOTS - dots));
+        for (int cell = 0; cell < ALL_DOTS; cell++) {
+            if (!occupied[cell] && choice-- == 0) {
+                apple_x = cell % columns * DOT_SIZE;
+                apple_y = cell / columns * DOT_SIZE;
+                return;
+            }
+        }
     }
 
     @Override
@@ -204,9 +216,9 @@ public class Board extends JPanel implements ActionListener {
 
         if (inGame) {
 
-            checkApple();
-            checkCollision();
             move();
+            checkCollision();
+            if (inGame) checkApple();
         }
 
         repaint();
