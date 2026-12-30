@@ -28,6 +28,7 @@ public class Board extends JPanel implements ActionListener {
     private final int y[] = new int[ALL_DOTS];
 
     private int dots;
+    private boolean turnedThisTick;
     private int apple_x;
     private int apple_y;
 
@@ -135,6 +136,7 @@ public class Board extends JPanel implements ActionListener {
     }
 
     private void move() {
+        turnedThisTick = false;
 
         for (int z = dots; z > 0; z--) {
             x[z] = x[(z - 1)];
@@ -215,27 +217,32 @@ public class Board extends JPanel implements ActionListener {
         @Override
         public void keyPressed(KeyEvent e) {
 
+            if (turnedThisTick || !inGame) return;
             int key = e.getKeyCode();
 
-            if ((key == KeyEvent.VK_LEFT) && (!rightDirection)) {
+            if (key == KeyEvent.VK_LEFT && !rightDirection && !leftDirection) {
+                turnedThisTick = true;
                 leftDirection = true;
                 upDirection = false;
                 downDirection = false;
             }
 
-            if ((key == KeyEvent.VK_RIGHT) && (!leftDirection)) {
+            if (key == KeyEvent.VK_RIGHT && !leftDirection && !rightDirection) {
+                turnedThisTick = true;
                 rightDirection = true;
                 upDirection = false;
                 downDirection = false;
             }
 
-            if ((key == KeyEvent.VK_UP) && (!downDirection)) {
+            if (key == KeyEvent.VK_UP && !downDirection && !upDirection) {
+                turnedThisTick = true;
                 upDirection = true;
                 rightDirection = false;
                 leftDirection = false;
             }
 
-            if ((key == KeyEvent.VK_DOWN) && (!upDirection)) {
+            if (key == KeyEvent.VK_DOWN && !upDirection && !downDirection) {
+                turnedThisTick = true;
                 downDirection = true;
                 rightDirection = false;
                 leftDirection = false;
