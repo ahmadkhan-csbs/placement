@@ -1,13 +1,8 @@
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import javax.swing.JOptionPane;
-import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
 import net.proteanit.sql.DbUtils;
 
@@ -45,10 +40,9 @@ ResultSet rs;
         }
     }
     void showDate(){
-        Date d = new Date();
-        SimpleDateFormat s = new SimpleDateFormat("YYYY-MM-dd");
-        jTextField4.setText(s.format(d));
-        jTextField6.setText(s.format(d));
+        String today = java.time.LocalDate.now().toString();
+        jTextField4.setText(today);
+        jTextField6.setText(today);
     }
         public void Update(){
         try{
