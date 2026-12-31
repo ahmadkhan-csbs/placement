@@ -1,13 +1,8 @@
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import javax.swing.JOptionPane;
-import javax.swing.Timer;
 
 /**
  *
@@ -22,26 +17,8 @@ ResultSet rs;
         super("Home Page");
         initComponents();
         conn=javaconnect.ConnecrDb();
-        showDate();
-        showTime();
+        FormClock.attach(dateLab, timeLab);
     }
-    
-    void showDate(){
-        Date d = new Date();
-        SimpleDateFormat s = new SimpleDateFormat("YYYY-MM-dd");
-        dateLab.setText(s.format(d));
-    }
-    
-    void showTime(){
-        new Timer(0, new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                Date d = new Date();
-        SimpleDateFormat s = new SimpleDateFormat("hh:mm:ss a");
-        timeLab.setText(s.format(d));
-            }
-        }).start();
-   }
 
     /**
      * This method is called from within the constructor to initialize the form.

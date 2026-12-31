@@ -2,8 +2,6 @@
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import net.proteanit.sql.DbUtils;
@@ -31,9 +29,8 @@ ResultSet rs;
     }
 
     void showDate(){
-        Date d = new Date();
-        SimpleDateFormat s = new SimpleDateFormat("YYYY-MM-dd");
-        jt1.setText(s.format(d));
+        String today = java.time.LocalDate.now().toString();
+        jt1.setText(today);
     }
     
     public void jTable1(){
